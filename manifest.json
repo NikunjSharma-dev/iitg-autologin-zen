@@ -1,0 +1,77 @@
+{
+  "manifest_version": 3,
+  "name": "IITG AutoLogin Plus",
+  "version": "3.0.3",
+  "description": "Auto-login, keepalive and session renewal for the IIT Guwahati Agnigarh firewall portal. One click to disable or pause.",
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "iitg-autologin@zen.local",
+      "strict_min_version": "142.0",
+      "data_collection_permissions": {
+        "required": [
+          "none"
+        ]
+      }
+    }
+  },
+  "icons": {
+    "16": "icons/icon-16.png",
+    "32": "icons/icon-32.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  },
+  "background": {
+    "scripts": [
+      "background.js"
+    ],
+    "type": "module"
+  },
+  "action": {
+    "default_popup": "popup/popup.html",
+    "default_icon": {
+      "16": "icons/icon-16.png",
+      "32": "icons/icon-32.png",
+      "48": "icons/icon-48.png",
+      "128": "icons/icon-128.png"
+    },
+    "default_title": "IITG AutoLogin"
+  },
+  "options_ui": {
+    "page": "options/options.html",
+    "open_in_tab": true
+  },
+  "commands": {
+    "toggle-autologin": {
+      "suggested_key": {
+        "default": "Alt+Shift+L"
+      },
+      "description": "Turn auto-login on / off"
+    },
+    "login-now": {
+      "suggested_key": {
+        "default": "Alt+Shift+K"
+      },
+      "description": "Log in to Agnigarh now"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://agnigarh.iitg.ac.in:1442/*"
+      ],
+      "js": [
+        "content/portal.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "permissions": [
+    "storage",
+    "alarms",
+    "notifications"
+  ],
+  "host_permissions": [
+    "https://agnigarh.iitg.ac.in:1442/*",
+    "https://connectivitycheck.gstatic.com/*"
+  ]
+}

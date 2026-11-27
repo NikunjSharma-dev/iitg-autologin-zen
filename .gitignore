@@ -1,0 +1,5 @@
+*.xpi
+web-ext-artifacts/
+.amo-upload-uuid
+*.env
+.DS_Store
