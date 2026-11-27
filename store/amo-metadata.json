@@ -1,0 +1,9 @@
+{
+  "summary": { "en-US": "Unofficial auto-login for the IIT Guwahati Agnigarh firewall portal. Keeps you signed in, with one-click pause." },
+  "description": { "en-US": "IITG AutoLogin N+ signs you in to the IIT Guwahati Agnigarh firewall portal and keeps the session alive.\n\nThis is an unofficial extension. It is not made or endorsed by IIT Guwahati.\n\nFeatures: automatic login when the firewall blocks you, session keepalive and renewal, pause for 1 hour, 4 hours or until restart, and keyboard shortcuts.\n\nPrivacy: your username and password are saved in your browser and sent only to https://agnigarh.iitg.ac.in:1442. The extension also requests https://connectivitycheck.gstatic.com/generate_204 (a Google address) to see whether you are online; no login details are sent there. Nothing is sent to the developer.\n\nSecurity note: the saved password is encrypted, but the key is stored beside it, so anyone with access to your browser profile could recover it." },
+  "categories": ["other"],
+  "version": {
+    "license": "all-rights-reserved",
+    "approval_notes": "The login flow only works on the IIT Guwahati campus network with an institute account. Off campus the extension shows 'Not on IITG network'. Login details are POSTed only to https://agnigarh.iitg.ac.in:1442. connectivitycheck.gstatic.com is used only to detect whether the internet is reachable. No build step or minification: the submitted files are the source."
+  }
+}
