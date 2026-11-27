@@ -36,7 +36,15 @@ const DEFAULT_RT = {
   lastError: null,
   username: null,
   authFailedFor: null, // updatedAt of the credentials that were rejected
+  recentLogins: [],    // times of recent automatic logins, for loop detection
+  loopUntil: null,     // automatic login is held back until this time
 };
+
+// This many automatic logins inside the window means something is wrong.
+const LOOP_COUNT = 3;
+const LOOP_WINDOW_MS = 5 * 60000;
+const LOOP_COOLDOWN_MS = 10 * 60000;
+const PROBE_RETRY_MS = 2000;
 
 let busy = null; // in-flight login promise (single-flight)
 
@@ -114,6 +122,35 @@ async function internetOpen() {
   } catch {
     return false;
   }
+}
+
+// One slow or dropped request must not trigger a login, so a failure is retried.
+async function internetOpenConfirmed() {
+  if (await internetOpen()) return true;
+  await new Promise((resolve) => setTimeout(resolve, PROBE_RETRY_MS));
+  return internetOpen();
+}
+
+// Automatic login because the internet looks blocked, with loop protection.
+async function autoLogin() {
+  const { settings, rt } = await getAll();
+  const now = Date.now();
+  if (rt.loopUntil && now < rt.loopUntil) return;
+
+  await log('Internet blocked, logging in.');
+  await login();
+
+  const { rt: after } = await getAll();
+  if (after.status !== 'connected') return;
+  const recent = [...after.recentLogins.filter((t) => now - t < LOOP_WINDOW_MS), now];
+  if (recent.length < LOOP_COUNT) {
+    await setRt({ recentLogins: recent, loopUntil: null });
+    return;
+  }
+  const message = `Logged in ${LOOP_COUNT} times within 5 minutes. Automatic login is held for 10 minutes. Run diagnostics in Settings.`;
+  await setRt({ status: 'looping', recentLogins: [], loopUntil: now + LOOP_COOLDOWN_MS, lastError: message });
+  await log('Repeated logins detected; holding automatic login for 10 minutes.', 'error');
+  if (settings.notify) notify('IITG login keeps repeating', message);
 }
 
 function parseForm(html) {
@@ -267,13 +304,14 @@ async function tick({ manual = false } = {}) {
   // Don't hammer the portal (and risk an account lock) with a known-bad password.
   if (!manual && rt.status === 'wrong_credentials' && rt.authFailedFor === creds.updatedAt) return;
 
-  await setRt({ lastCheckAt: Date.now() });
+  // A manual action clears the loop hold.
+  await setRt(manual ? { lastCheckAt: Date.now(), recentLogins: [], loopUntil: null } : { lastCheckAt: Date.now() });
 
   const now = Date.now();
   const renewDue = settings.renewEnabled && rt.lastLoginAt && rt.token &&
     now - rt.lastLoginAt >= settings.renewSeconds * 1000;
 
-  const online = await internetOpen();
+  const online = await internetOpenConfirmed();
 
   if (online && !renewDue && !manual) {
     // Keepalive with the session token
@@ -306,7 +344,7 @@ async function tick({ manual = false } = {}) {
     return;
   }
 
-  if (!online && rt.status === 'connected') await log('Internet blocked, logging in.');
+  if (!online && !manual && !renewDue) return autoLogin();
   return login({ renew: renewDue || (manual && online && !!rt.token && settings.renewEnabled) });
 }
 
@@ -341,6 +379,7 @@ const BADGES = {
   wrong_credentials: ['ERR', '#ef4444', 'icons/icon-warning-48.png', 'Wrong username/password'],
   needs_login:       ['!', '#ef4444', 'icons/icon_logged_out.png', 'Not logged in'],
   error:             ['!', '#ef4444', 'icons/icon-warning-48.png', 'Error'],
+  looping:           ['!', '#f59e0b', 'icons/icon-warning-48.png', 'Repeated logins'],
   offline:           ['', '#6b7280', 'icons/icon-offline-48.png', 'Offline'],
   off_campus:        ['', '#6b7280', 'icons/icon-128.png', 'Not on IITG network'],
   no_creds:          ['SET', '#3b82f6', 'icons/icon_no_creds.png', 'Set up credentials'],
@@ -468,7 +507,7 @@ api.runtime.onMessage.addListener((msg, sender) => {
         const { settings, pause, rt, creds } = await getAll();
         if (!settings.portalAutoSubmit || isPaused(pause) || !creds) return { action: 'none', reason: 'disabled' };
         if (rt.status === 'wrong_credentials' && rt.authFailedFor === creds.updatedAt) return { action: 'none', reason: 'bad-creds' };
-        if (await internetOpen()) return { action: 'none', reason: 'online' };
+        if (await internetOpenConfirmed()) return { action: 'none', reason: 'online' };
         await login();
         const after = await getAll();
         if (after.rt.status === 'connected') {

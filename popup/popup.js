@@ -10,6 +10,7 @@ const LABELS = {
   wrong_credentials: ['var(--danger)', 'Wrong username / password', 'Retry login'],
   needs_login:       ['var(--danger)', 'Not logged in', 'Log in now'],
   error:             ['var(--danger)', 'Login problem', 'Retry'],
+  looping:           ['var(--warning)', 'Logins keep repeating', 'Retry'],
   offline:           ['var(--text-muted)', 'Offline', 'Retry'],
   off_campus:        ['var(--text-muted)', 'Not on IITG network', 'Try anyway'],
   no_creds:          ['var(--accent)', 'Setup required', 'Set credentials'],

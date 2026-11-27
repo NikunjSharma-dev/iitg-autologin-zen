@@ -1,4 +1,4 @@
-# IITG AutoLogin for Zen Browser & Firefox (v3.0.3)
+# IITG AutoLogin for Zen Browser & Firefox (v3.0.4)
 
 Auto-login for the IIT Guwahati Agnigarh firewall portal (`agnigarh.iitg.ac.in:1442`), with an easy off switch.
 
@@ -31,6 +31,14 @@ npx web-ext sign --channel=unlisted --api-key=YOUR_JWT_ISSUER --api-secret=YOUR_
 ## Setup
 Settings opens automatically on install. Click **Allow access** if shown, enter your IITG username (without
 `@iitg.ac.in`) and password, then **Save & Test**.
+
+## Changes in v3.0.4
+- Fixed (3.0.3): the connectivity check used `http`, always failed, and caused a login every minute.
+- A failed connectivity check is retried once before logging in.
+- 3 automatic logins within 5 minutes now show a warning and hold automatic login for 10 minutes.
+
+## Development
+`node --test test/*.test.js` runs the tests (no portal or campus network needed).
 
 ## Changes from v2.2.0
 - Fixed: keepalive/logout were sent without the session token, so they did nothing.
