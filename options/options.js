@@ -188,4 +188,7 @@ $('btn-test-diag').addEventListener('click', async () => {
   $('btn-test-diag').disabled = false;
 });
 
+$('version').textContent = `IITG AutoLogin N+ v${api.runtime.getManifest().version}`;
+$('shortcut-help').textContent = 'Change them at about:addons → gear → Manage Extension Shortcuts.';
+
 restore();

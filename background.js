@@ -394,7 +394,7 @@ async function refreshBadge() {
     await api.action.setBadgeText({ text });
     await api.action.setBadgeBackgroundColor({ color });
     await api.action.setIcon({ path });
-    await api.action.setTitle({ title: `IITG AutoLogin — ${title}` });
+    await api.action.setTitle({ title: `IITG AutoLogin N+ — ${title}` });
   } catch {}
   api.runtime.sendMessage({ type: 'state-changed', state: st }).catch(() => {});
 }
@@ -441,7 +441,7 @@ api.commands.onCommand.addListener(async (cmd) => {
     const { pause } = await getAll();
     await setPause(isPaused(pause) ? 'off' : 'forever');
     const st = await publicState();
-    notify('IITG AutoLogin', st.paused ? 'Auto-login is OFF' : 'Auto-login is ON');
+    notify('IITG AutoLogin N+', st.paused ? 'Auto-login is OFF' : 'Auto-login is ON');
   } else if (cmd === 'login-now') {
     await tick({ manual: true });
   }

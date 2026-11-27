@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>IITG AutoLogin Settings - Zen Browser</title>
+  <title>IITG AutoLogin N+ Settings</title>
   <link rel="stylesheet" href="options.css">
 </head>
 <body>
@@ -14,15 +14,15 @@
         <img src="../icons/logo.png" alt="IITG Logo" class="logo">
       </div>
       <div class="header-text">
-        <h1>IITG AutoLogin Configuration</h1>
-        <p>Agnigarh Captive Portal Automation for Zen Browser & Firefox</p>
+        <h1>IITG AutoLogin N+ Settings</h1>
+        <p>Unofficial auto-login for the Agnigarh portal · not affiliated with IIT Guwahati</p>
       </div>
     </header>
 
     <!-- Permission banner (shown only if portal access isn't granted) -->
     <div id="perm-banner" class="alert alert-warn hide">
       <div class="alert-content">
-        <strong>Permission needed.</strong> Zen/Firefox hasn't given this add-on access to the Agnigarh portal, so it can't log you in.
+        <strong>Permission needed.</strong> Your browser hasn't given this extension access to the Agnigarh portal, so it can't log you in.
         <button id="btn-grant" class="btn btn-primary" style="margin-top:10px">Allow access to agnigarh.iitg.ac.in</button>
       </div>
     </div>
@@ -150,6 +150,13 @@
       </div>
     </section>
 
+    <section class="card">
+      <h2>Keyboard shortcuts</h2>
+      <div class="pref-row"><div class="pref-title">Turn auto-login on or off</div><code>Alt+Shift+L</code></div>
+      <div class="pref-row"><div class="pref-title">Log in now</div><code>Alt+Shift+K</code></div>
+      <p class="section-desc" id="shortcut-help"></p>
+    </section>
+
     <!-- Activity log -->
     <section class="card">
       <div class="diag-header">
@@ -163,7 +170,7 @@
     </section>
 
     <footer class="options-footer">
-      <span>IITG AutoLogin v3.0.4 • Built for Zen Browser & Firefox</span>
+      <span id="version">IITG AutoLogin N+</span>
     </footer>
   </div>
 

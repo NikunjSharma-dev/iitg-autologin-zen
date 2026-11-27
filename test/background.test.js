@@ -62,7 +62,8 @@ test('repeating logins are held, and a manual action clears the hold', async () 
   assert.equal(store.rt.status, 'looping');
   await tick();
   assert.equal(logins, 3);
-  await on.message({ type: 'force-login' });
+  const reply = await on.message({ type: 'force-login' });
+  assert.equal(reply.state.status, 'connected');
   assert.equal(logins, 4);
   assert.equal(store.rt.loopUntil, null);
 });

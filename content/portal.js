@@ -26,19 +26,19 @@
   api.runtime.sendMessage({ type: 'portal-page', redir }).then((res) => {
     if (!res) return;
     if (res.action === 'redirect') {
-      say('IITG AutoLogin: logged in ✓', '#0f766e');
+      say('IITG AutoLogin N+: logged in ✓', '#0f766e');
       setTimeout(() => {
         if (res.url) location.href = res.url;
       }, 700);
     } else if (res.action === 'failed') {
-      say(`IITG AutoLogin: ${res.error || 'login failed'}`, '#b91c1c');
+      say(`IITG AutoLogin N+: ${res.error || 'login failed'}`, '#b91c1c');
     } else if (res.reason === 'online') {
-      say('IITG AutoLogin: you are already online', '#374151');
+      say('IITG AutoLogin N+: you are already online', '#374151');
       setTimeout(() => bar.remove(), 2500);
     } else {
       bar.remove(); // auto-login disabled/paused: leave the page alone
     }
   }).catch(() => {});
 
-  say('IITG AutoLogin: logging you in…');
+  say('IITG AutoLogin N+: logging you in…');
 })();
