@@ -1,4 +1,4 @@
-# IITG AutoLogin N+ (v3.1.1)
+# IITG AutoLogin N+ (v3.1.2)
 
 For Firefox and Zen. Unofficial; not affiliated with IIT Guwahati.
 
@@ -33,6 +33,9 @@ npx web-ext sign --channel=unlisted --api-key=YOUR_JWT_ISSUER --api-secret=YOUR_
 ## Setup
 Settings opens automatically on install. Click **Allow access** if shown, enter your IITG username (without
 `@iitg.ac.in`) and password, then **Save & Test**.
+
+## Changes in v3.1.2
+- Version update only; no functional changes.
 
 ## Changes in v3.1.1
 - Declares that your login details are sent to the campus portal; Firefox asks you to agree at install.

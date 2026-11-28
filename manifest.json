@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "IITG AutoLogin N+",
-  "version": "3.1.1",
+  "version": "3.1.2",
   "description": "Auto-login, keepalive and session renewal for the IIT Guwahati Agnigarh firewall portal. One click to disable or pause.",
   "browser_specific_settings": {
     "gecko": {
